@@ -407,11 +407,11 @@ public class VentaPDF {
     public void generarFacturaPDF() {
         FileOutputStream archivo = null;
         Document doc = null;
-
-        try {
+        
+        try {          
             // Formateador para evitar notación científica y formatear números
-            DecimalFormat decimalFormat = new DecimalFormat("#,##0.00");
-
+            DecimalFormat decimalFormat = new DecimalFormat("#,##0.00");           
+            
             // Fecha actual
             Date date = new Date();
             fechaActual = new SimpleDateFormat("yyyy/MM/dd").format(date);
@@ -430,9 +430,9 @@ public class VentaPDF {
             doc = new Document();
             PdfWriter.getInstance(doc, archivo);
             doc.open();
-
+                                    
             // Agregar logo y encabezado
-            Image img = Image.getInstance("src/img/LogoCS.png");
+            Image img = Image.getInstance("src/img/LogoMac.png");
             Paragraph fecha = new Paragraph();
             Font negrita = new Font(Font.FontFamily.TIMES_ROMAN, 12, Font.BOLD, BaseColor.BLUE);
             fecha.add(Chunk.NEWLINE);
@@ -447,11 +447,11 @@ public class VentaPDF {
             Encabezado.addCell(img);
 
             // Información del encabezado
-            String ruc = "1088352997";
-            String nombre = "ComerSoft";
-            String telefono = "3103779827";
+            String ruc = "890316938-1";
+            String nombre = "Productos MAC";
+            String telefono = "3187070626";
             String direccion = "Pereira - Risaralda";
-            String razon = "La magia de la programación está en el poder de tu imaginación." + "\n\n";
+            String razon = "Sabor colombiano que une familias." + "\n\n";
 
             Encabezado.addCell(""); // Celda vacía
             Encabezado.addCell("RUT: " + ruc + "\nNOMBRE: " + nombre + "\nTELÉFONO: " + telefono + "\nDIRECCIÓN: " + direccion + "\nRAZÓN SOCIAL: " + razon);
@@ -554,14 +554,14 @@ public class VentaPDF {
             doc.add(mensaje);
 
             // Actualizar el número de factura
-            actualizarNumeroFactura(numeroFactura + 1);
-
+            actualizarNumeroFactura(numeroFactura + 1);           
+                                   
         } catch (DocumentException | IOException e) {
             System.out.println("Error al generar el PDF: " + e.getMessage());
             e.printStackTrace();
         } finally {
             if (doc != null && doc.isOpen()) {
-                doc.close();
+                doc.close();                
             }
             if (archivo != null) {
                 try {
@@ -571,7 +571,7 @@ public class VentaPDF {
                 }
             }
         }
-
+                
         // Abrir el archivo generado
         try {
             File file = new File("src/pdf/" + nombreArchivoPDFVenta);

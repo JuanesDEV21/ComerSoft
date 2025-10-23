@@ -64,7 +64,7 @@ public class Ctrl_Usuario {
      * **************************************************
      */
     public boolean loginUser(Usuario objeto) {
-        boolean respuesta = false;
+        /*boolean respuesta = false;
         Connection cn = Conexion.conectar();
         String sql = "select  usuario, password from tb_usuario where usuario = '" + objeto.getUsuario() + "' and password = '" + objeto.getPassword() + "'";
         Statement st;
@@ -78,7 +78,29 @@ public class Ctrl_Usuario {
             System.out.println("Error al Iniciar Sesion");
             JOptionPane.showMessageDialog(null, "Error al Iniciar Sesion");
         }
-        return respuesta;
+        return respuesta;*/
+        boolean respuesta = false;
+        Connection cn = Conexion.conectar();
+        String sql = "SELECT * FROM tb_usuario WHERE usuario = ? AND password = ?";
+        try {
+            PreparedStatement pst = cn.prepareStatement(sql);
+            pst.setString(1, objeto.getUsuario());
+            pst.setString(2, objeto.getPassword());
+            ResultSet rs = pst.executeQuery();
+            if (rs.next()) {
+                objeto.setIdUsuario(rs.getInt("idUsuario"));
+                objeto.setNombre(rs.getString("nombre"));
+                objeto.setApellido(rs.getString("apellido"));
+                objeto.setTelefono(rs.getString("telefono"));
+                objeto.setEstado(rs.getInt("estado")); // ✅ aquí está la clave
+                respuesta = true;
+            }
+            cn.close();
+        } catch (SQLException e) {
+            System.out.println("Error en loginUser: " + e);
+            respuesta = false;
+        }
+        return respuesta; //***********************
     }   
     /**
      * **************************************************

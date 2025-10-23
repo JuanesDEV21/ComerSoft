@@ -3,6 +3,7 @@ package vista;
 import controlador.Reportes;
 import java.awt.Dimension;
 import javax.swing.JDesktopPane;
+import modelo.Usuario;
 
 public class FrmMenu extends javax.swing.JFrame {
 
@@ -24,6 +25,25 @@ public class FrmMenu extends javax.swing.JFrame {
         this.add(jDesktopPane_menu);
     }
 
+    // Constructor que recibe el usuario autenticado
+    public FrmMenu(Usuario usuario) {
+        initComponents();
+        this.setSize(new Dimension(1200, 700));
+        this.setExtendedState(this.MAXIMIZED_BOTH);
+        this.setLocationRelativeTo(null);
+        this.setTitle("Sistema de Ventas - Sesión: " + usuario.getNombre());
+
+        this.setLayout(null);
+        jDesktopPane_menu = new JDesktopPane();
+
+        int ancho = java.awt.Toolkit.getDefaultToolkit().getScreenSize().width;
+        int alto = java.awt.Toolkit.getDefaultToolkit().getScreenSize().height;
+        this.jDesktopPane_menu.setBounds(0, 0, ancho, (alto - 110));
+        this.add(jDesktopPane_menu);
+
+        // Configura visibilidad de menús según el rol (estado)
+        configurarMenuPorEstado(usuario.getEstado());
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -412,7 +432,46 @@ public class FrmMenu extends javax.swing.JFrame {
         jDesktopPane_menu.add(interGraficas);
         interGraficas.setVisible(true);
     }//GEN-LAST:event_jMenuItem_ver_historialActionPerformed
+    
+    // Método para mostrar/ocultar menús según el rol del usuario
+    private void configurarMenuPorEstado(int estado) {
+        // Primero mostramos todo
+        jMenu1.setVisible(true); // Usuarios
+        jMenu2.setVisible(true); // Productos
+        jMenu3.setVisible(true); // Clientes
+        jMenu4.setVisible(true); // Categorías
+        jMenu5.setVisible(true); // Facturar
+        jMenu6.setVisible(true); // Reportes
+        jMenu7.setVisible(true); // Historial
 
+        switch (estado) {
+            case 1: // (1) Administrador - Acceso total
+                break;
+
+            case 2: // (2) Supervisora
+                jMenu1.setVisible(false); // No puede gestionar usuarios
+                jMenu2.setVisible(false); // Sin productos
+                jMenu4.setVisible(false); // Sin categorias
+                break;
+
+            case 3: // (3) Vendedor
+                jMenu1.setVisible(false); // Sin usuarios
+                jMenu2.setVisible(false); // Sin productos
+                jMenu4.setVisible(false); // Sin categorias
+                jMenu6.setVisible(false); // Sin reportes
+                jMenu7.setVisible(false); // Sin historial
+                break;
+
+            case 4: // (4) Secretaría
+                jMenu1.setVisible(false); // Sin usuarios
+                break;
+
+            default:
+                javax.swing.JOptionPane.showMessageDialog(null, "Rol no reconocido (estado " + estado + ")");
+                break;
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
